@@ -10,6 +10,10 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const API_BASE_URL = process.env.NODE_ENV === "production" 
+    ? "https://ai-text-summarizer-et7c.onrender.com" 
+    : "http://localhost:8000";
+
   const handleSummarize = async () => {
     setLoading(true);
     setError("");
@@ -21,7 +25,7 @@ export default function Home() {
         if (!text.trim()) {
           throw new Error("Please enter some text to summarize.");
         }
-        response = await fetch("http://localhost:8000/api/summarize/text", {
+        response = await fetch(`${API_BASE_URL}/api/summarize/text`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -34,7 +38,7 @@ export default function Home() {
         }
         const formData = new FormData();
         formData.append("file", file);
-        response = await fetch("http://localhost:8000/api/summarize/file", {
+        response = await fetch(`${API_BASE_URL}/api/summarize/file`, {
           method: "POST",
           body: formData,
         });
